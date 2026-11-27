@@ -1,0 +1,14 @@
+{
+  "name": "roamterm",
+  "owner": {
+    "name": "RoamTerm"
+  },
+  "description": "Claude Code plugin for RoamTerm: use your own paired Android phone from Claude Code.",
+  "plugins": [
+    {
+      "name": "roamterm",
+      "source": "./",
+      "description": "Let Claude Code look at and control your own paired Android phone over RoamTerm's encrypted ADB tunnel. Requires RoamTerm Pro."
+    }
+  ]
+}

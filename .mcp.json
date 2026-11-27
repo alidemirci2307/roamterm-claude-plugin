@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "roamterm": {
+      "command": "roamterm",
+      "args": ["mcp"]
+    }
+  }
+}

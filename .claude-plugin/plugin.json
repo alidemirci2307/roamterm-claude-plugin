@@ -1,0 +1,20 @@
+{
+  "name": "roamterm",
+  "displayName": "RoamTerm",
+  "description": "Let Claude Code look at and control your own paired Android phone over RoamTerm's encrypted ADB tunnel: screenshots, logcat, crash reports, UI taps, APK installs. Requires RoamTerm Pro.",
+  "version": "0.1.0",
+  "author": {
+    "name": "RoamTerm"
+  },
+  "homepage": "https://roamterm.com/en/docs/mcp/",
+  "repository": "https://github.com/alidemirci2307/roamterm-claude-plugin",
+  "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
+  "network": {
+    "hosts": [
+      "relay.roamterm.com"
+    ]
+  },
+  "privacyPolicyUrl": "https://roamterm.com/en/privacy/",
+  "supportUrl": "https://roamterm.com/en/support/"
+}
