@@ -1,6 +1,6 @@
-# RoamTerm plugin for Claude Code
+# RoamTerm plugin for Claude Code and Grok Build
 
-Lets Claude Code look at and control **your own Android phone**, paired with RoamTerm, over RoamTerm's end-to-end encrypted ADB tunnel: screenshots, logcat search, crash reports, UI tree, taps and typing, app launch, APK installs. Website: https://roamterm.com, docs: https://roamterm.com/en/docs/mcp/
+Lets Claude Code or Grok Build look at and control **your own Android phone**, paired with RoamTerm, over RoamTerm's end-to-end encrypted ADB tunnel: screenshots, logcat search, crash reports, UI tree, taps and typing, app launch, APK installs. Website: https://roamterm.com, docs: https://roamterm.com/en/docs/mcp/
 
 **Pro required.** The MCP feature is part of RoamTerm Pro, a paid subscription in the RoamTerm app.
 
@@ -11,7 +11,7 @@ Lets Claude Code look at and control **your own Android phone**, paired with Roa
 - That binary talks to the **RoamTerm agent running on your computer** over a local socket. If the agent is not running, `roamterm mcp` still starts, prints a hint on stderr, and the `setup_status` tool says what is missing.
 - The agent talks to **your own paired phone**, end to end encrypted, through RoamTerm's relay (relay.roamterm.com). The relay cannot read the content.
 - The plugin itself downloads nothing and contacts no server; `relay.roamterm.com` is listed under network hosts because the agent (not the plugin) uses it.
-- What a tool returns (screenshots, screen text, log lines, command output) goes into your Claude conversation like any other tool result, so it is sent to the model by Claude Code.
+- What a tool returns (screenshots, screen text, log lines, command output) goes into your Claude Code or Grok Build conversation like any other tool result, so it is sent to the model by that coding agent.
 - Every phone tool call is written to an audit log on your computer: `~/.roamterm/logs/ai-audit.jsonl` (tool, phone, shortened arguments such as shell commands, package names and URLs, result; screenshots, logs, UI trees, command output and typed text are never written to it). The phone shows each call live. `setup_status` only reads local setup state (agent, paired phone names and switches, adb path), never reaches the phone and is not logged.
 
 ## Safety
@@ -24,7 +24,7 @@ AI access is **off by default** and can only be switched on in the RoamTerm app 
 
 Run `/roamterm:setup` and the plugin checks all of this with the `setup_status` tool.
 
-## Install
+## Install in Claude Code
 ```
 /plugin marketplace add alidemirci2307/roamterm-claude-plugin
 /plugin install roamterm@roamterm
@@ -35,7 +35,20 @@ claude plugin marketplace add alidemirci2307/roamterm-claude-plugin
 claude plugin install roamterm@roamterm
 ```
 
+## Install in Grok Build
+One command from a terminal:
+```
+grok plugin install alidemirci2307/roamterm-claude-plugin --trust
+```
+or through the marketplace (also browsable with `/marketplace` inside Grok Build):
+```
+grok plugin marketplace add alidemirci2307/roamterm-claude-plugin
+grok plugin install roamterm --trust
+```
+`--trust` is required: Grok Build keeps a plugin's MCP server blocked until you trust it. Start a new session (or press `r` in the Plugins tab of `/plugins`) to load it; `/mcps` should list `roamterm`. If the plugin is installed but not loaded, enable it with `grok plugin enable roamterm`.
+
 ## Commands and skills
+Grok Build shows the commands without the `roamterm:` prefix (`/setup`, `/crash`, `/screen`) unless another command has the same name.
 - `/roamterm:setup` walks through setup one step at a time.
 - `/roamterm:crash [package]` finds the newest crash or ANR and the likely cause.
 - `/roamterm:screen` screenshot plus summary of the current screen.

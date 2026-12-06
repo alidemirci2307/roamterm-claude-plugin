@@ -1,0 +1,22 @@
+{
+  "name": "roamterm",
+  "description": "Grok Build plugin for RoamTerm: use your own paired Android phone from Grok Build.",
+  "owner": {
+    "name": "RoamTerm"
+  },
+  "plugins": [
+    {
+      "name": "roamterm",
+      "description": "Let Grok Build look at and control your own paired Android phone over RoamTerm's encrypted ADB tunnel. Requires RoamTerm Pro.",
+      "category": "developer-tools",
+      "version": "0.2.0",
+      "homepage": "https://roamterm.com/en/docs/mcp/",
+      "keywords": ["android", "adb", "mobile", "debugging", "mcp"],
+      "source": {
+        "source": "url",
+        "url": "https://github.com/alidemirci2307/roamterm-claude-plugin.git",
+        "ref": "main"
+      }
+    }
+  ]
+}

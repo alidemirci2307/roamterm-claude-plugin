@@ -16,7 +16,7 @@ Uses the roamterm MCP tools. AI access is off by default and only the user can t
    - Gradle: `./gradlew assembleDebug` (Windows `gradlew.bat assembleDebug`); output `app/build/outputs/apk/debug/*.apk`. With flavors use `assembleFlavorDebug` and `.../apk/<flavor>/debug/`.
    - Flutter: `flutter build apk --debug` (add `--flavor <f>` if the project uses flavors); output `build/app/outputs/flutter-apk/app-debug.apk` (or `app-<flavor>-debug.apk`).
    - React Native: `cd android && ./gradlew assembleDebug`; output `android/app/build/outputs/apk/debug/app-debug.apk`.
-   Locate the file with Glob; if several APKs exist, pick the newest debug one. Use an absolute path.
+   Locate the file with a file search; if several APKs exist, pick the newest debug one. Use an absolute path.
 2. `install_apk` with that path (replace on).
 3. `launch_app` with the package (add `activity` only if the launcher activity does not start).
 4. Wait a few seconds, then `crash_report` (package set) and `logcat_search` (package set, `level` W or E, `since_minutes` 5). Use `ui_tree` or `screenshot` to confirm the app reached the expected screen.

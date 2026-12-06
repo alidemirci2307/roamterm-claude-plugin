@@ -3,7 +3,7 @@ description: Check the RoamTerm setup and walk through the next missing step, on
 ---
 Get the user's RoamTerm phone connection ready.
 
-1. Call the `setup_status` tool of the roamterm server. If the roamterm server is missing, the `roamterm` binary is not installed or not on PATH: tell the user to install the RoamTerm desktop agent from https://roamterm.com/en/docs/install-agent/ (macOS, Windows, Linux), open a new terminal, and run `/mcp` to reconnect. If the server is there but has no `setup_status` tool, the agent is older than 0.18: tell the user to update it (`roamterm update`), then reconnect with `/mcp`. Stop there.
+1. Call the `setup_status` tool of the roamterm server. If the roamterm server is missing, the `roamterm` binary is not installed or not on PATH: tell the user to install the RoamTerm desktop agent from https://roamterm.com/en/docs/install-agent/ (macOS, Windows, Linux), open a new terminal, and reconnect the MCP server (`/mcp` in Claude Code; in Grok Build start a new session, then check `/mcps`). If the server is there but has no `setup_status` tool, the agent is older than 0.18: tell the user to update it (`roamterm update`), then reconnect the MCP server the same way. Stop there.
 2. Show the result as a short checklist: agent running, phone paired, ADB tunnel on, adb found, AI access on.
 3. Tell the user ONLY the `next_step` sentence, expanded with the exact action:
    - Agent not running: `roamterm run` (or open the RoamTerm app).
